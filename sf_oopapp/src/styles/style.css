@@ -1,0 +1,221 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f5f5f5;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+.kanban-board {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap; 
+}
+
+.kanban-list {
+  flex: 1 1 250px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.kanban-list h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 16px;
+}
+
+.task-item {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  margin: 5px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-item span {
+  flex-grow: 1;
+  margin-right: 10px;
+  word-break: break-word; 
+}
+
+.delete-task-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.2s;
+  padding: 0 5px;
+}
+
+.delete-task-btn:hover {
+  color: #ff0000;
+}
+
+.delete-task-btn:focus {
+  outline: 2px solid #2196F3;
+  outline-offset: 2px;
+}
+
+/* Кнопки */
+.btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn:focus {
+  outline: 2px solid #2196F3;
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-add {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.btn-add:hover:not(.btn-disabled) {
+  background-color: #45a049;
+}
+
+.btn-submit {
+  background-color: #2196F3;
+  color: white;
+}
+
+.btn-submit:hover {
+  background-color: #0b7dda;
+}
+
+.btn-clear {
+  background-color: #f44336;
+  color: white;
+  margin-left: auto; 
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.btn-clear:hover {
+  background-color: #d32f2f;
+}
+
+.btn-disabled {
+  background-color: #cccccc;
+  color: #666666;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* Футер */
+.kanban-footer {
+  max-width: 1200px;
+  margin: 20px auto 0;
+  padding: 15px;
+  background-color: #e0e0e0;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.kanban-footer p {
+  margin-bottom: 8px;
+  color: #555;
+  font-size: 14px;
+}
+
+
+.input-task {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.input-task:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+}
+
+
+@media (max-width: 768px) {
+  .kanban-board {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .kanban-list {
+    min-width: 100%;
+    padding: 10px;
+  }
+
+  .kanban-footer {
+    padding: 10px;
+  }
+}
+
+
+.kanban-list:empty::before {
+  content: "Список пуст";
+  color: #999;
+  font-style: italic;
+  text-align: center;
+  width: 100%;
+}
+
+.user-avatar {
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+}
+
+.dropzone {
+  min-height: 200px;
+  transition: background-color 0.2s;
+}
+
+.dropzone.drag-over {
+  background-color: #e9f7ff;
+  border: 2px dashed #0d6efd;
+}
+
+.draggable {
+  cursor: grab;
+  user-select: none;
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
